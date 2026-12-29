@@ -9,9 +9,10 @@ Paste a job advert, answer five interview questions by voice or keyboard, and ge
 - Questions written for the job and, if you like, your background
 - Three levels: warm-up, realistic and tough
 - Answer aloud, with timing and speaking pace
-- Marks for relevance, structure, evidence and clarity
+- Marks for relevance, structure, evidence and clarity, by a scoring guide you can read
 - A stronger order for your own answer and a likely follow-up question
 - Praise is shown only when it quotes words you really said
+- Progress over time: your last three interviews against the three before
 
 ## Run it
 
@@ -43,10 +44,11 @@ More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 - The question and feedback in the screenshot are examples written by hand
 - Marks are a model's opinion for practice. They do not predict a real interview, and must not be used to choose between candidates
+- The same answer can get slightly different marks on different days, so small changes in your progress mean little
 - The job, background and answers you enter are sent to Anthropic's API. Leave out your address and phone number
 - Voice input depends on the browser and works in Chrome, Edge and Safari. Some browsers send the audio to their own maker's servers
 - It hears words, not tone, eye contact or body language
-- Nothing is saved, so closing the page ends the interview
+- Questions and answers are not saved, so closing the page ends the interview. The job title and average marks of finished interviews are kept in your browser until you clear them
 - The default model, Claude Opus 5.6, needs 30-day data retention on the API account
 - Made for one person on one computer. It has no sign-in, so do not put it on a public server
 

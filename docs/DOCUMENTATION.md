@@ -7,6 +7,8 @@
 | `src/coach.js` | Questions, feedback and the quote check |
 | `src/server.js` | Local web server |
 | `public/practice.js` | Timing, pace and averages |
+| `public/guide.js` | The scoring guide, shown on the page and given to the model |
+| `public/progress.js` | Marks from past interviews |
 | `public/app.js` | The page and voice input |
 | `test/` | Tests |
 

@@ -41,8 +41,16 @@
           ><label><input type="radio" name="level" value="Tough" />Tough</label>
         </fieldset>
         <button id="start">Start interview</button>
-        <p class="small">What you type or say is sent to Anthropic's API. This app keeps no copy.</p>
+        <p class="small">
+          What you type or say is sent to Anthropic's API. This app keeps no copy. Only your job title and average marks
+          are saved, in this browser.
+        </p>
+        <details>
+          <summary>How answers are marked</summary>
+          <dl id="guide"></dl>
+        </details>
       </form>
+      <section id="progress" hidden></section>
       <section id="room" hidden>
         <p id="kind"></p>
         <h1 id="question" tabindex="-1"></h1>

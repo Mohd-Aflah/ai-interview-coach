@@ -1,5 +1,7 @@
 // The page. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
 import { clock, delivery, averages } from './practice.js';
+import { GUIDE } from './guide.js';
+import * as progress from './progress.js';
 const $ = (id) => document.getElementById(id),
   el = (t, c, ...k) => {
     const e = document.createElement(t);
@@ -33,7 +35,7 @@ export function begin(data) {
   set = data;
   at = 0;
   marks = [];
-  $('setup').hidden = true;
+  $('setup').hidden = $('progress').hidden = true;
   $('room').hidden = $('steps').hidden = false;
   ask();
 }
@@ -112,10 +114,12 @@ export function feedback(f, seconds = 0, text = '') {
 function finish() {
   const a = averages(marks),
     low = a.toSorted((x, y) => x[1] - y[1])[0],
+    kept = progress.add(localStorage, set.role, a),
     b = el('button', '', 'Start another interview');
   b.onclick = () => {
     $('room').hidden = $('steps').hidden = true;
     $('setup').hidden = false;
+    showProgress();
   };
   $('kind').textContent = set.role;
   $('question').textContent = 'That is the interview done';
@@ -130,9 +134,47 @@ function finish() {
         : `${low[0]} had your lowest average, so work on that first.`,
     ),
     el('p', '', 'Marks come from an AI model and are for practice. They do not predict how a real interview will go.'),
+    ...(kept ? [] : [el('p', '', 'This browser did not allow your marks to be saved.')]),
     b,
   );
 }
+function showProgress() {
+  const past = progress.load(localStorage),
+    clear = el('button', '', 'Clear my progress'),
+    changes = progress.trend(past).map((t) => {
+      const size = Math.abs(t.change);
+      return `${t.name}: ${size < 0.3 ? 'about the same' : `${t.change > 0 ? 'up' : 'down'} ${size}`} (now ${t.now.toFixed(1)} of 5)`;
+    });
+  clear.onclick = () => {
+    progress.clear(localStorage);
+    showProgress();
+  };
+  $('progress').hidden = !past.length;
+  $('progress').replaceChildren(
+    el('h2', '', 'Your progress'),
+    ...(changes.length
+      ? [el('p', '', 'Your last three interviews against the three before:'), items('ul', changes)]
+      : [el('p', '', `${past.length} of the 6 interviews needed to show a trend.`)]),
+    items(
+      'ol',
+      past
+        .toReversed()
+        .slice(0, 6)
+        .map(
+          (p) =>
+            `${new Date(p.date).toLocaleDateString('en', { dateStyle: 'medium' })}, ${p.role}: ${p.marks.map(([k, v]) => `${k} ${v}`).join(', ')}`,
+        ),
+    ),
+    clear,
+  );
+}
+$('guide').replaceChildren(
+  ...Object.entries(GUIDE).flatMap(([name, levels]) => [
+    el('dt', '', name),
+    ...Object.entries(levels).map(([n, meaning]) => el('dd', '', `${n} of 5: ${meaning}`)),
+  ]),
+);
+showProgress();
 $('setup').onsubmit = async (e) => {
   e.preventDefault();
   $('start').disabled = true;

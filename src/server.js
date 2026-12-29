@@ -9,6 +9,8 @@ const PUBLIC = new URL('../public/', import.meta.url),
     '/': ['index.html', 'text/html'],
     '/app.js': ['app.js', 'text/javascript'],
     '/practice.js': ['practice.js', 'text/javascript'],
+    '/guide.js': ['guide.js', 'text/javascript'],
+    '/progress.js': ['progress.js', 'text/javascript'],
     '/style.css': ['style.css', 'text/css'],
   },
   MAX = 256 * 1024;
