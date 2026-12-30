@@ -365,7 +365,7 @@ function showSource() {
 }
 $('source').onchange = () => (useAi() ? meet() : showSource());
 showSource();
-if (LOCAL) meet();
+if (LOCAL) void meet();
 $('setup').onsubmit = async (e) => {
   e.preventDefault();
   if (!useAi()) return begin(pick($('role').value));
