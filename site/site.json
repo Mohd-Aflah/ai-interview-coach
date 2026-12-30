@@ -4,6 +4,7 @@
   "url": "https://interview.aflah.xyz/",
   "repo": "https://github.com/Mohd-Aflah/ai-interview-coach",
   "hue": 30,
+  "theme": "light",
   "note": "For practice only. Never use the marks to choose between candidates.",
   "packages": ".",
   "out": "public",
