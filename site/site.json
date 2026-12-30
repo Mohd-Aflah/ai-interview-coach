@@ -14,7 +14,7 @@
   ],
   "docs": [
     { "slug": "overview", "title": "Overview", "lead": "What you can practise, and where the feedback comes from.", "parts": [["README.md", null], ["README.md", "Features"], ["README.md", "How it works"]] },
-    { "slug": "run", "title": "Run it", "lead": "Use the public page, or run it with AI feedback on your computer.", "parts": [["README.md", "Run it"], ["docs/DOCUMENTATION.md", "Settings"], ["docs/DOCUMENTATION.md", "Requests"]] },
+    { "slug": "run", "title": "Run it", "lead": "Use the public page, or run it with AI feedback on your computer.", "parts": [["README.md", "Run it"], ["docs/DOCUMENTATION.md", "Settings"], ["docs/DOCUMENTATION.md", "The local model"], ["docs/DOCUMENTATION.md", "Requests"]] },
     { "slug": "feedback", "title": "Feedback and fairness", "lead": "What is counted, what is judged, and what the model may never comment on.", "parts": [["docs/DOCUMENTATION.md", "How an answer is measured"], ["docs/DOCUMENTATION.md", "How the AI marks"], ["docs/DOCUMENTATION.md", "Fairness"]] },
     { "slug": "code", "title": "Code and tests", "lead": "Where everything is, and what the tests cover.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"]] },
     { "slug": "limits", "title": "Limits", "lead": "What it cannot tell you, and what is sent where.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"]] }

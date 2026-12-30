@@ -317,6 +317,16 @@ $('by-role').onchange = $('by-kind').onchange = showBank;
 showBank();
 
 // Starting, sending and speaking
+/** Who answers on this computer: a free local model or Claude. */
+let ai = { kind: 'none' };
+async function meet() {
+  try {
+    ai = await (await fetch('api/ai')).json();
+  } catch {
+    ai = { kind: 'none', problem: 'The app is not responding. Check that it is still running.' };
+  }
+  showSource();
+}
 if (!LOCAL) {
   document.querySelector('[value=ai]').disabled = true;
   $('offline').textContent = 'This public page has no AI account behind it. Run the app on your computer to use this.';
@@ -325,17 +335,23 @@ function showSource() {
   $('with-ai').hidden = !useAi();
   $('with-bank').hidden = useAi();
   $('sent').textContent = useAi()
-    ? "What you type or say is sent to Anthropic's API, which is paid. The app keeps no copy."
+    ? (ai.problem ??
+      (ai.kind === 'local'
+        ? `A free model on this computer (${ai.model}) writes the questions and marks. What you type is sent nowhere. When you answer aloud, some browsers send the sound to their maker. Small models make more mistakes.`
+        : "Claude writes the questions and marks. What you type or say is sent to Anthropic's API, which is paid. The app keeps no copy."))
     : 'Your answers stay in this browser. When you answer aloud, some browsers send the sound to their maker to turn it into text.';
 }
-$('source').onchange = showSource;
+$('source').onchange = () => (useAi() ? meet() : showSource());
 showSource();
+if (LOCAL) meet();
 $('setup').onsubmit = async (e) => {
   e.preventDefault();
   if (!useAi()) return begin(pick($('role').value));
   $('start').disabled = true;
   $('msg').textContent = 'Writing your questions.';
   try {
+    await meet();
+    if (ai.kind === 'local') $('msg').textContent = 'Writing your questions on this computer. This can take some minutes.';
     const r = await post('/api/questions', { job: $('job').value, about: $('about').value, level: $('level').value });
     $('msg').textContent = '';
     begin(r, true);
@@ -359,7 +375,7 @@ $('send').onclick = async () => {
   $('msg').textContent = '';
   if (!set.ai) return feedback(null, spoken, text);
   $('send').disabled = $('speak').disabled = $('skip').disabled = true;
-  $('msg').textContent = 'Reading your answer.';
+  $('msg').textContent = `Reading your answer${ai.kind === 'local' ? ' on this computer. This can take some minutes' : ''}.`;
   try {
     const f = await post('/api/feedback', { role: set.role, question: set.questions[at].question, answer: text });
     $('msg').textContent = '';

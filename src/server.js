@@ -3,6 +3,7 @@ import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 import Anthropic from '@anthropic-ai/sdk';
 import { prepare, review, explain, UserError } from './coach.js';
+import { chooser, describe } from './local.js';
 import { find } from './files.js';
 const MAX = 256 * 1024;
 const parse = (b) => {
@@ -12,8 +13,10 @@ const parse = (b) => {
     throw new UserError('That request could not be read.');
   }
 };
-export const createServer = (client) =>
-  http.createServer(async (req, res) => {
+/** `client` is a Claude client, a local model, or a function that chooses one for each request. */
+export const createServer = (client) => {
+  const choose = typeof client === 'function' ? client : async () => client;
+  return http.createServer(async (req, res) => {
     const json = (code, data) => res.writeHead(code, { 'content-type': 'application/json' }).end(JSON.stringify(data)),
       path = req.url.split('?')[0];
     res.setHeader('x-content-type-options', 'nosniff');
@@ -25,6 +28,7 @@ export const createServer = (client) =>
       if (req.method === 'GET') {
         const file = await find(path);
         if (file) return res.writeHead(200, { 'content-type': file.type }).end(file.body);
+        if (path === '/api/ai') return json(200, await describe(await choose()));
       }
       if (req.method === 'POST' && (path === '/api/questions' || path === '/api/feedback')) {
         const parts = [];
@@ -38,7 +42,11 @@ export const createServer = (client) =>
         res.on('close', () => stop.abort());
         return json(
           200,
-          await (path === '/api/questions' ? prepare : review)(client, parse(Buffer.concat(parts)), stop.signal),
+          await (path === '/api/questions' ? prepare : review)(
+            await choose(),
+            parse(Buffer.concat(parts)),
+            stop.signal,
+          ),
         );
       }
       json(404, { error: 'Not found.' });
@@ -47,9 +55,10 @@ export const createServer = (client) =>
       if (!res.headersSent && !res.destroyed) json(e instanceof UserError ? 422 : 502, { error: explain(e) });
     }
   });
+};
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = process.env.PORT || 3000;
-  createServer(new Anthropic()).listen(port, '127.0.0.1', () =>
+  createServer(chooser(new Anthropic())).listen(port, '127.0.0.1', () =>
     console.log(`Interview coach is running at http://localhost:${port}`),
   );
 }

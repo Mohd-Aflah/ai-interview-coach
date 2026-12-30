@@ -1,5 +1,6 @@
 // Writes interview questions and gives feedback on answers. Copyright (c) 2026 Mohammed Aflah. MIT Licence.
 import Anthropic from '@anthropic-ai/sdk';
+import { Local, LocalError } from './local.js';
 import { GUIDE } from '../public/guide.js';
 export const MODEL = process.env.MODEL || 'claude-opus-5-6';
 export class UserError extends Error {}
@@ -40,6 +41,7 @@ const FEEDBACK = obj({
 const FAIR =
   'Judge only what is said. The answer may have been dictated, so ignore spelling, punctuation, accent-related mistakes and filler words. Never comment on or guess age, gender, nationality, health, religion or family.';
 async function ask(client, system, schema, content, signal) {
+  if (client instanceof Local) return client.json({ system, schema, content, signal });
   const r = await client.beta.messages
     .stream(
       {
@@ -114,9 +116,9 @@ export async function review(client, b, signal) {
   );
 }
 export function explain(e) {
-  if (e instanceof UserError) return e.message;
+  if (e instanceof UserError || e instanceof LocalError) return e.message;
   if (e?.name === 'CredentialsError')
-    return 'No API key or sign-in was found. Set ANTHROPIC_API_KEY, or run ant auth login, then restart the app.';
+    return 'No API key or sign-in was found. For the free local model, start Ollama. For Claude, set ANTHROPIC_API_KEY or run ant auth login, then restart the app.';
   if (e instanceof Anthropic.AuthenticationError)
     return 'The API key was not accepted. Check ANTHROPIC_API_KEY and restart the app.';
   if (e instanceof Anthropic.RateLimitError) return 'Too many requests right now. Wait a minute and try again.';
