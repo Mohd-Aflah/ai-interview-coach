@@ -16,8 +16,10 @@
 | `public/app.js` | The page and voice input |
 | `public/kit/` | Shared frame, typeface and icons |
 | `site/` | Menu, address and chapters of the site, and `build.mjs`, which writes the documentation pages |
+| `docs/PAPER.md` | The research paper: question, method, data, results, limits and references |
 | `standin/` | A stand-in for Ollama, used by the tests |
 | `test/` | Tests |
+| `research/` | Made-up answers, to test the quote check and the story check (`check.mjs`), and the results |
 
 ## Settings
 

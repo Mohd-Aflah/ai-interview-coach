@@ -2,7 +2,7 @@
 
 Practise a job interview by voice or keyboard. A program measures every answer, and AI can write questions for a job advert, mark your answers and suggest a stronger order.
 
-**Live:** https://interview.aflah.xyz/ · **Documentation:** https://interview.aflah.xyz/documentation/
+**Live:** https://interview.aflah.xyz/ · **Documentation:** https://interview.aflah.xyz/documentation/ · **Paper:** [docs/PAPER.md](docs/PAPER.md)
 
 ![Checks on a vague example answer](docs/pictures/check.png)
 
@@ -67,6 +67,7 @@ The checks count things in your answer, in the browser. With AI on, the model al
 ## Limits
 
 - The checks look at form, not truth. A made-up story in good order passes, and a good answer in unusual words can fail
+- The check of the story misses a lot. In a test with 12 made-up complete answers it recognised only 1 as complete, because most used words that are not on its lists
 - The checks know English only
 - The example answers are made up
 - Marks are an opinion for practice, yours or the model's. They do not predict a real interview, and must not be used to choose between candidates
@@ -89,6 +90,7 @@ The checks count things in your answer, in the browser. With AI on, the model al
 | [Feedback and fairness](https://interview.aflah.xyz/documentation/feedback/) | What is counted, what is judged, and what the model may never comment on. |
 | [Code and tests](https://interview.aflah.xyz/documentation/code/) | Where everything is, and what the tests cover. |
 | [Limits](https://interview.aflah.xyz/documentation/limits/) | What it cannot tell you, and what is sent where. |
+| [Research paper](https://interview.aflah.xyz/documentation/paper/) | Question, method, data, results, failures and references. |
 
 The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
 

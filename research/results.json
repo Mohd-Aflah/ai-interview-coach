@@ -1,0 +1,77 @@
+{
+  "about": "Twelve made-up answers, written for this check. No model and no real person wrote them.",
+  "answers": 12,
+  "quote_words": 6,
+  "quote_check": {
+    "copied exactly": {
+      "quotes": 436,
+      "left_out": 0,
+      "shown": 436
+    },
+    "capitals and punctuation changed": {
+      "quotes": 436,
+      "left_out": 0,
+      "shown": 436
+    },
+    "one word changed": {
+      "quotes": 436,
+      "left_out": 436,
+      "shown": 0
+    },
+    "one word left out": {
+      "quotes": 436,
+      "left_out": 436,
+      "shown": 0
+    },
+    "one word added": {
+      "quotes": 436,
+      "left_out": 436,
+      "shown": 0
+    },
+    "order turned round": {
+      "quotes": 436,
+      "left_out": 436,
+      "shown": 0
+    },
+    "joined from two places": {
+      "quotes": 424,
+      "left_out": 424,
+      "shown": 0
+    },
+    "from another answer": {
+      "quotes": 436,
+      "left_out": 436,
+      "shown": 0
+    },
+    "one single word": {
+      "quotes": 436,
+      "left_out": 0,
+      "shown": 436
+    }
+  },
+  "story": {
+    "situation": {
+      "answers": 12,
+      "found_in_its_sentence": 3,
+      "found_elsewhere": 0,
+      "not_found": 9,
+      "noticed_when_removed": 12
+    },
+    "action": {
+      "answers": 12,
+      "found_in_its_sentence": 6,
+      "found_elsewhere": 0,
+      "not_found": 6,
+      "noticed_when_removed": 12
+    },
+    "result": {
+      "answers": 12,
+      "found_in_its_sentence": 3,
+      "found_elsewhere": 0,
+      "not_found": 9,
+      "noticed_when_removed": 12
+    }
+  },
+  "complete_stories_that_pass": 1,
+  "same_result_after_adding_never": 12
+}
