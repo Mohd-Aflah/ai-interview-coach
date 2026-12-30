@@ -2,71 +2,132 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>AI interview coach by Mohammed Aflah</title>
-    <meta name="author" content="Mohammed Aflah" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M3 5h26v17H15l-7 6v-6H3z' fill='%23e8452c'/></svg>"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- kit -->
+<title>AI Interview Coach</title>
+<meta name="description" content="Practise a job interview by voice or keyboard. Each answer is measured for length, order, figures and soft words, and AI can add marks and a stronger order.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://interview.aflah.xyz/">
+<meta property="og:title" content="AI Interview Coach"><meta property="og:description" content="Practise a job interview by voice or keyboard. Each answer is measured for length, order, figures and soft words, and AI can add marks and a stronger order."><meta property="og:image" content="https://interview.aflah.xyz/kit/preview.png"><meta name="twitter:card" content="summary_large_image">
+<style>html{--h:30}</style>
+<link rel="icon" href="./kit/icon.svg">
+<link rel="stylesheet" href="./kit/kit.css">
+<script src="./kit/kit.js" data-views="practise answer-check questions guide past"></script>
+<!-- end of kit -->
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <header>
-      <a href="./">Interview coach</a>
-      <ol id="steps" hidden></ol>
-    </header>
-    <main>
-      <form id="setup">
-        <h1>Practise the interview before it counts</h1>
-        <label for="job">Job title or full job advert</label
-        ><textarea
-          id="job"
-          rows="5"
-          required
-          maxlength="20000"
-          placeholder="Junior web developer at a travel company"
-        ></textarea
-        ><label for="about">Your background, if you like</label
-        ><textarea
-          id="about"
-          rows="4"
-          maxlength="20000"
-          placeholder="Paste parts of your CV. Leave out your address and phone number."
-        ></textarea>
-        <fieldset>
-          <legend>Difficulty</legend>
-          <label><input type="radio" name="level" value="Warm-up" />Warm-up</label
-          ><label><input type="radio" name="level" value="Realistic" checked />Realistic</label
-          ><label><input type="radio" name="level" value="Tough" />Tough</label>
-        </fieldset>
-        <button id="start">Start interview</button>
-        <p class="small">
-          What you type or say is sent to Anthropic's API. This app keeps no copy. Only your job title and average marks
-          are saved, in this browser.
-        </p>
-        <details>
-          <summary>How answers are marked</summary>
-          <dl id="guide"></dl>
-        </details>
-      </form>
-      <section id="progress" hidden></section>
-      <section id="room" hidden>
-        <p id="kind"></p>
-        <h1 id="question" tabindex="-1"></h1>
-        <p id="looks"></p>
-        <div id="reply">
-          <label for="answer">Your answer</label><textarea id="answer" rows="8" maxlength="12000"></textarea>
-          <div class="row">
-            <button type="button" id="speak">Answer aloud</button><button type="button" id="send">Get feedback</button
-            ><span id="time" aria-hidden="true"></span>
+  <body class="frame">
+    <!-- frame -->
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="./"><img src="./kit/icon.svg" alt="" width="30" height="30"> AI Interview Coach</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="./"><img src="./kit/icon.svg" alt="" width="30" height="30"> AI Interview Coach</a>
+  <nav aria-label="Main">
+    <div><p>Interview</p><a href="./#practise" data-for="practise"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M128,176a48.05,48.05,0,0,0,48-48V64a48,48,0,0,0-96,0v64A48.05,48.05,0,0,0,128,176ZM96,64a32,32,0,0,1,64,0v64a32,32,0,0,1-64,0Zm40,143.6V240a8,8,0,0,1-16,0V207.6A80.11,80.11,0,0,1,48,128a8,8,0,0,1,16,0,64,64,0,0,0,128,0,8,8,0,0,1,16,0A80.11,80.11,0,0,1,136,207.6Z"/></svg> Practise</a><a href="./#answer-check" data-for="answer-check"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"/></svg> Check an answer</a><a href="./#questions" data-for="questions"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M80,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H88A8,8,0,0,1,80,64Zm136,56H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,64H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM44,52A12,12,0,1,0,56,64,12,12,0,0,0,44,52Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,116Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,180Z"/></svg> Question bank</a></div>
+    <div><p>Review</p><a href="./#guide" data-for="guide"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M239.43,133l-32-80h0a8,8,0,0,0-9.16-4.84L136,62V40a8,8,0,0,0-16,0V65.58L54.26,80.19A8,8,0,0,0,48.57,85h0v.06L16.57,165a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32a7.92,7.92,0,0,0-.57-3L66.92,93.77,120,82V208H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16H136V78.42L187,67.1,160.57,133a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32A7.92,7.92,0,0,0,239.43,133ZM56,184c-7.53,0-22.76-3.61-23.93-14.64L56,109.54l23.93,59.82C78.76,180.39,63.53,184,56,184Zm144-32c-7.53,0-22.76-3.61-23.93-14.64L200,77.54l23.93,59.82C222.76,148.39,207.53,152,200,152Z"/></svg> Marking guide</a><a href="./#past" data-for="past"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0v94.37L90.73,98a8,8,0,0,1,10.07-.38l58.81,44.11L218.73,90a8,8,0,1,1,10.54,12l-64,56a8,8,0,0,1-10.07.38L96.39,114.29,40,163.63V200H224A8,8,0,0,1,232,208Z"/></svg> Your progress</a></div>
+    <div><p>Read</p><a href="./documentation/"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/ai-interview-coach"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>For practice only. Never use the marks to choose between candidates.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<!-- end of frame -->
+    <main id="main" tabindex="-1">
+      <section data-view="practise" class="stack">
+        <header class="head">
+          <h1>Practise</h1>
+          <p>Five questions, one at a time. Answer aloud or type, then see how the answer holds up.</p>
+        </header>
+        <form id="setup" class="panel stack">
+          <fieldset id="source">
+            <legend>Questions</legend>
+            <label><input type="radio" name="source" value="bank" checked />From the question bank</label>
+            <label><input type="radio" name="source" value="ai" />Written by AI for a job advert</label>
+            <p id="offline" class="quiet small"></p>
+          </fieldset>
+          <div id="with-bank" class="field"><label for="role">Job</label><select id="role"></select></div>
+          <div id="with-ai" class="stack" hidden>
+            <div class="field"><label for="job">Job title or full job advert</label><textarea id="job" rows="5" maxlength="20000" placeholder="Junior web developer at a travel company"></textarea></div>
+            <div class="field"><label for="about">Your background, if you like</label><textarea id="about" rows="4" maxlength="20000" placeholder="Paste parts of your CV. Leave out your address and phone number."></textarea></div>
+            <div class="field"><label for="level">Difficulty</label><select id="level"><option>Warm-up</option><option selected>Realistic</option><option>Tough</option></select></div>
           </div>
-        </div>
-        <div id="feedback" hidden></div>
+          <div><button id="start" class="main">Start interview</button></div>
+          <p class="quiet small" id="sent"></p>
+        </form>
+        <section id="room" class="panel stack" hidden>
+          <ol id="steps" aria-label="Questions"></ol>
+          <div>
+            <p id="kind" class="quiet"></p>
+            <h2 id="question" tabindex="-1"></h2>
+            <p id="looks" class="note"></p>
+          </div>
+          <div id="reply" class="stack">
+            <div class="field"><label for="said">Your answer</label><textarea id="said" rows="8" maxlength="12000"></textarea></div>
+            <div class="row"><button type="button" id="send" class="main">Check my answer</button><button type="button" id="speak">Answer aloud</button><button type="button" id="skip">Skip</button><span id="time" class="quiet" aria-hidden="true"></span></div>
+          </div>
+          <div id="feedback" class="stack" hidden></div>
+        </section>
+        <p id="msg" role="status"></p>
       </section>
-      <p id="msg" role="status"></p>
+      <section data-view="answer-check" class="stack">
+        <header class="head">
+          <h1>Check an answer</h1>
+          <p>Paste an answer you have prepared. The checks run as you type, in this browser, without AI.</p>
+        </header>
+        <div class="cols">
+          <section class="panel stack">
+            <div class="field"><label for="sort">Kind of question</label><select id="sort"><option value="Behaviour">Behaviour: tell me about a time</option><option value="Situation">Situation: what would you do</option><option value="Background">Background: about you</option><option value="Technical">Technical</option></select></div>
+            <div class="field"><label for="draft">Answer</label><textarea id="draft" rows="11" maxlength="12000"></textarea></div>
+            <div class="row"><button type="button" id="vague">A vague answer</button><button type="button" id="specific">A specific answer</button></div>
+            <p class="quiet small" id="asked"></p>
+          </section>
+          <section class="panel" aria-live="polite">
+            <h2 id="passed"></h2>
+            <div id="checks"></div>
+          </section>
+        </div>
+      </section>
+      <section data-view="questions" class="stack">
+        <header class="head">
+          <h1>Question bank</h1>
+          <p>Questions written by hand, with what a strong answer shows.</p>
+        </header>
+        <div class="row tools">
+          <label for="by-role">Job</label><select id="by-role"></select>
+          <label for="by-kind">Kind</label><select id="by-kind"><option value="">All kinds</option><option>Background</option><option>Behaviour</option><option>Technical</option><option>Situation</option></select>
+          <span id="shown" class="quiet"></span>
+        </div>
+        <section class="panel"><ul id="bank"></ul></section>
+      </section>
+      <section data-view="guide" class="stack">
+        <header class="head">
+          <h1>Marking guide</h1>
+          <p>The same guide is shown to you and given to the model. Marks of 2 and 4 are for answers in between.</p>
+        </header>
+        <section class="panel scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Mark for</th><th scope="col">1 of 5</th><th scope="col">3 of 5</th><th scope="col">5 of 5</th></tr>
+            </thead>
+            <tbody id="marks-for"></tbody>
+          </table>
+        </section>
+        <section class="panel prose">
+          <h2>Counted, judged and never commented on</h2>
+          <p>Length, figures, soft words, sentence length and the order of the story are counted by a program. The four marks are a judgement: yours on this page, or the model's when AI is on.</p>
+          <p>The model is told to ignore spelling, accent and filler words, and never to comment on age, gender, nationality, health, religion or family.</p>
+        </section>
+      </section>
+      <section data-view="past" class="stack">
+        <header class="head">
+          <h1>Your progress</h1>
+          <p>Average marks of finished interviews, kept in this browser only.</p>
+        </header>
+        <section class="panel" id="progress"></section>
+      </section>
     </main>
-    <footer><a href="mailto:support@aflah.xyz">© 2026 Mohammed Aflah, support@aflah.xyz</a></footer>
     <script type="module" src="app.js"></script>
   </body>
 </html>
