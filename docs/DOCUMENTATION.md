@@ -60,16 +60,18 @@ These paths were tested only against `standin/ollama.js`, a small stand-in that 
 |---|---|---|
 | Length | 60 to 320 words, about half a minute to a little over two | Every question |
 | Your own part | "I" or "my" at least as often as "we" or "our" | All but technical questions |
-| Order of the story | Words that usually mark a situation, an action and a result are found | Behaviour and situation questions |
+| Order of the story | A situation, an action and a result are found, see below | Behaviour and situation questions |
 | Numbers | At least one figure, in digits or words | Every question |
 | Soft words | Fewer than three different ones, such as "basically" or "maybe" | Every question |
 | Longest sentence | 35 words or fewer | Every question |
+
+For the order of the story the program first looks for the action: "I" with a past form such as "phoned" or "wrote", but not "I never phoned" or "I wanted". The situation is a sentence in the past before it, or an opening such as "When the lift broke" in the same sentence. The result comes after it and holds a sign of an outcome, such as "since then", "fell to" or a figure. When only the place speaks for the last sentence, the page says that it cannot tell. It understands stories told in the past in English, and it cannot judge what they mean.
 
 The limits are rules of thumb chosen for this project, not results of a study. The page shows which sentence it took for each part of the story, so you can see when it is wrong. The seconds aloud assume 140 words a minute.
 
 ## How the AI marks
 
-The model gets the job, one question, your answer and the marking guide that the page shows. It returns marks from 1 to 5, quotes, changes and a stronger order in a fixed format. `honest()` in `src/coach.js` drops praise whose quote is not in your answer.
+The model gets the job, one question, your answer and the marking guide that the page shows. It returns marks from 1 to 5, quotes, changes and a stronger order in a fixed format. `honest()` in `src/coach.js` drops praise whose quote is not in your answer, or has fewer than four words. An answer that is shorter may be quoted whole.
 
 ## Fairness
 

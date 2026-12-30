@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { measure, parts, sentences } from '../public/measure.js';
 import { BANK, EXAMPLES, pick } from '../public/bank.js';
 import { find } from '../src/files.js';
+import * as NEW from '../research/stories-new.mjs';
 const failed = (text, kind) => measure(text, kind).filter((c) => !c.good).map((c) => c.name);
 test('the specific example passes every check and the vague one does not', () => {
   assert.deepEqual(failed(EXAMPLES.specific), []);
@@ -15,6 +16,23 @@ test('the parts of the story point at the right sentences', () => {
   assert.match(action.sentence, /^I rewrote/);
   assert.match(result.sentence, /^As a result/);
   assert.equal(parts('Good morning.')[1].sentence, null);
+});
+test('ordinary complete answers are recognised, or the program says that it cannot tell', () => {
+  const order = (text) => measure(text).find((c) => c.name === 'Order of the story');
+  const whole = NEW.STORIES.map((s) => order(`${s.situation} ${s.action} ${s.result}`));
+  assert.ok(whole.filter((c) => c.good).length >= 8);
+  assert.ok(whole.filter((c) => !c.good && !c.unsure).length <= 1);
+  assert.equal(NEW.INCOMPLETE.filter((a) => order(a.text).good).length, 0);
+});
+test('an action is something you did, not something you never did, felt or plan', () => {
+  const action = (text) => parts(text)[1].sentence;
+  for (const text of ['I phoned her.', 'I then quickly drew a plan.', 'I first counted them.', 'I was able to cut it.']) assert.ok(action(text), text);
+  for (const text of ['I never phoned her.', 'I need more time.', 'I wanted a change.', 'I would call them.', 'We phoned her.']) assert.equal(action(text), null, text);
+});
+test('a last sentence without a sign of an outcome is only a perhaps', () => {
+  const result = (last) => parts(`The lift was broken. I called the owner. ${last}`)[2];
+  assert.deepEqual([result('He came at noon.').sure, result('Since then it has worked.').sure], [false, true]);
+  assert.equal(result('I also wrote a sign.').sentence, null);
 });
 test('decimals do not end a sentence', () =>
   assert.deepEqual(sentences('It took 2.5 days. Then it ran.'), ['It took 2.5 days.', 'Then it ran.']));

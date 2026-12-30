@@ -13,12 +13,19 @@ test('praise must quote the real answer', () =>
           { quote: 'cut load time by half', why: '' },
           { quote: 'led ten people', why: '' },
           { quote: 'art', why: '' },
+          { quote: 'I', why: '' },
+          { quote: 'cut load time', why: '' },
+          { quote: ' ', why: '' },
         ],
       },
       'At first, I cut load time, by half!',
     ).worked.map((w) => w.quote),
     ['cut load time by half'],
   ));
+test('an answer shorter than a quote may be quoted whole', () => {
+  const kept = (quote) => honest({ worked: [{ quote, why: '' }] }, 'I rewrote it.').worked.length;
+  assert.deepEqual([kept('I rewrote it'), kept('rewrote it')], [1, 0]);
+});
 test('speaking pace, length and fillers', () => {
   const t = 'word '.repeat(130);
   assert.match(delivery(t, 60)[0], /130 words a minute, close/);

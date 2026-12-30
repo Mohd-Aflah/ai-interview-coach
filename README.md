@@ -19,7 +19,7 @@ Practise a job interview by voice or keyboard. A program measures every answer, 
 - AI from a free model on your own computer, or from Claude, which is paid
 - With AI: questions written for a job advert and your background, at three levels
 - With AI: a stronger order for your own answer and a likely follow-up question
-- The model's praise is shown only when it quotes words you really said
+- The model's praise is shown only when it quotes at least four words in a row that you really said
 - Progress over time: your last three interviews against the three before
 
 ## Run it
@@ -67,7 +67,7 @@ The checks count things in your answer, in the browser. With AI on, the model al
 ## Limits
 
 - The checks look at form, not truth. A made-up story in good order passes, and a good answer in unusual words can fail
-- The check of the story misses a lot. In a test with 12 made-up complete answers it recognised only 1 as complete, because most used words that are not on its lists
+- The check of the story goes by grammar and place, so it can be wrong. In a test with 16 new made-up complete answers it called 8 complete, could not decide on 7 and wrongly missed a part in 1
 - The checks know English only
 - The example answers are made up
 - Marks are an opinion for practice, yours or the model's. They do not predict a real interview, and must not be used to choose between candidates

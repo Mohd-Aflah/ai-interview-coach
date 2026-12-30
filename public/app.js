@@ -44,8 +44,8 @@ const checkList = (text, kind) =>
     ...measure(text, kind).map((c) =>
       el(
         'li',
-        c.good ? 'good' : 'poor',
-        el('b', 'mark', c.good ? '✓' : '✕'),
+        c.good ? 'good' : c.unsure ? 'unsure' : 'poor',
+        el('b', 'mark', c.good ? '✓' : c.unsure ? '?' : '✕'),
         el('b', '', c.name),
         el('span', '', c.value),
         el('div', '', c.advice),
@@ -62,13 +62,21 @@ function showDraft() {
   }
   const all = measure(text, kind),
     story = parts(text).filter((p) => p.sentence);
-  $('passed').textContent = `${all.filter((c) => c.good).length} of ${all.length} checks passed`;
+  const open = all.filter((c) => c.unsure).length;
+  $('passed').textContent =
+    `${all.filter((c) => c.good).length} of ${all.length} checks passed${open ? `, ${open} could not be decided` : ''}`;
   $('checks').replaceChildren(
     checkList(text, kind),
     ...(['Behaviour', 'Situation'].includes(kind) && story.length
       ? [
           el('h3', '', 'What was found'),
-          el('dl', 'story', ...story.map((p) => el('div', '', el('dt', '', p.name), el('dd', '', p.sentence)))),
+          el(
+            'dl',
+            'story',
+            ...story.map((p) =>
+              el('div', '', el('dt', '', p.sure ? p.name : `${p.name}, perhaps`), el('dd', '', p.sentence)),
+            ),
+          ),
         ]
       : []),
   );
@@ -142,7 +150,9 @@ function ownMarks() {
       says = el('small');
     const tell = () => {
       const n = +box.value;
-      says.textContent = levels[n] ? levels[n][0].toUpperCase() + levels[n].slice(1) + '.' : `Between ${n - 1} and ${n + 1}.`;
+      says.textContent = levels[n]
+        ? levels[n][0].toUpperCase() + levels[n].slice(1) + '.'
+        : `Between ${n - 1} and ${n + 1}.`;
     };
     box.onchange = tell;
     tell();
@@ -217,7 +227,11 @@ function finish() {
           ? 'Your marks were even across all four areas.'
           : `${low[0]} had the lowest average, so work on that first.`,
       ),
-      el('p', 'quiet', `${set.ai ? 'These marks come from an AI model.' : 'These are your own marks.'} They are for practice and do not predict how a real interview will go.`),
+      el(
+        'p',
+        'quiet',
+        `${set.ai ? 'These marks come from an AI model.' : 'These are your own marks.'} They are for practice and do not predict how a real interview will go.`,
+      ),
       ...(kept ? [] : [el('p', '', 'This browser did not allow your marks to be saved.')]),
       again,
     );
@@ -236,7 +250,11 @@ function showProgress() {
   if (!past.length) {
     $('progress').replaceChildren(
       el('h2', '', 'No finished interview yet'),
-      el('p', 'quiet', 'Finish one under Practise, and its average marks appear here. After six, you also see a trend.'),
+      el(
+        'p',
+        'quiet',
+        'Finish one under Practise, and its average marks appear here. After six, you also see a trend.',
+      ),
     );
     return;
   }
@@ -248,7 +266,9 @@ function showProgress() {
     head = (t) => Object.assign(el('th', '', t), { scope: 'col' });
   $('progress').replaceChildren(
     el('h2', '', changes.length ? 'Your last three interviews against the three before' : 'Finished interviews'),
-    changes.length ? items('ul', changes) : el('p', 'quiet', `${past.length} of the 6 interviews needed to show a trend.`),
+    changes.length
+      ? items('ul', changes)
+      : el('p', 'quiet', `${past.length} of the 6 interviews needed to show a trend.`),
     el(
       'div',
       'scroll',
@@ -259,15 +279,17 @@ function showProgress() {
         el(
           'tbody',
           '',
-          ...past.toReversed().map((p) =>
-            el(
-              'tr',
-              '',
-              el('td', '', new Date(p.date).toLocaleDateString('en', { dateStyle: 'medium' })),
-              el('td', '', p.role),
-              ...names.map((n) => el('td', '', String(p.marks.find(([k]) => k === n)?.[1] ?? ''))),
+          ...past
+            .toReversed()
+            .map((p) =>
+              el(
+                'tr',
+                '',
+                el('td', '', new Date(p.date).toLocaleDateString('en', { dateStyle: 'medium' })),
+                el('td', '', p.role),
+                ...names.map((n) => el('td', '', String(p.marks.find(([k]) => k === n)?.[1] ?? ''))),
+              ),
             ),
-          ),
         ),
       ),
     ),
@@ -351,7 +373,8 @@ $('setup').onsubmit = async (e) => {
   $('msg').textContent = 'Writing your questions.';
   try {
     await meet();
-    if (ai.kind === 'local') $('msg').textContent = 'Writing your questions on this computer. This can take some minutes.';
+    if (ai.kind === 'local')
+      $('msg').textContent = 'Writing your questions on this computer. This can take some minutes.';
     const r = await post('/api/questions', { job: $('job').value, about: $('about').value, level: $('level').value });
     $('msg').textContent = '';
     begin(r, true);
@@ -375,7 +398,8 @@ $('send').onclick = async () => {
   $('msg').textContent = '';
   if (!set.ai) return feedback(null, spoken, text);
   $('send').disabled = $('speak').disabled = $('skip').disabled = true;
-  $('msg').textContent = `Reading your answer${ai.kind === 'local' ? ' on this computer. This can take some minutes' : ''}.`;
+  $('msg').textContent =
+    `Reading your answer${ai.kind === 'local' ? ' on this computer. This can take some minutes' : ''}.`;
   try {
     const f = await post('/api/feedback', { role: set.role, question: set.questions[at].question, answer: text });
     $('msg').textContent = '';

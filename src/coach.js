@@ -33,7 +33,10 @@ const MARKS = Object.keys(GUIDE),
 const FEEDBACK = obj({
   marks: obj(Object.fromEntries(MARKS.map((m) => [m, { type: 'integer', enum: [1, 2, 3, 4, 5] }]))),
   summary: str('One or two sentences on how the answer lands.'),
-  worked: list(obj({ quote: str('Exact words copied from the answer.'), why: str('Why it helps.') }), 'Zero to three.'),
+  worked: list(
+    obj({ quote: str('At least four words in a row, copied exactly from the answer.'), why: str('Why it helps.') }),
+    'Zero to three.',
+  ),
   improve: list(str('One specific change.'), 'One to three, most useful first.'),
   outline: list(str('One step.'), 'A stronger way to order this same answer, three to five steps.'),
   follow_up: str('A follow-up question an interviewer might ask.'),
@@ -90,15 +93,18 @@ export async function prepare(client, b, signal) {
   if (!r.questions.length) throw new UserError('No questions came back. Try again.');
   return r;
 }
-/** Drops praise that quotes words the person did not say. */
+/** The fewest words that make a quote. Shorter ones stand in almost any answer and prove nothing. */
+const LEAST = 4;
+/** Drops praise that quotes words the person did not say, or too few of them. A shorter answer may be quoted whole. */
 export function honest(f, answer) {
   const flat = (s) =>
       s
         .toLowerCase()
         .replace(/[^\p{L}\p{N}]+/gu, ' ')
         .trim(),
-    a = ` ${flat(answer)} `;
-  return { ...f, worked: f.worked.filter((w) => flat(w.quote) && a.includes(` ${flat(w.quote)} `)) };
+    a = flat(answer),
+    said = (q) => ` ${a} `.includes(` ${q} `) && (q.split(' ').length >= LEAST || (q && q === a));
+  return { ...f, worked: f.worked.filter((w) => said(flat(w.quote))) };
 }
 export async function review(client, b, signal) {
   const role = field(b.role, 'The job', 300, 1),

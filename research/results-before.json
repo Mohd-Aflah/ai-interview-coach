@@ -1,0 +1,216 @@
+{
+  "about": "The program before the correction (commit 147bb15), on the same material. Made-up answers, written for this check. No model and no real person wrote them.",
+  "first_set": {
+    "answers": 12,
+    "quote_words": 6,
+    "quote_check": {
+      "copied exactly": {
+        "quotes": 436,
+        "left_out": 0,
+        "shown": 436
+      },
+      "capitals and punctuation changed": {
+        "quotes": 436,
+        "left_out": 0,
+        "shown": 436
+      },
+      "one word changed": {
+        "quotes": 436,
+        "left_out": 436,
+        "shown": 0
+      },
+      "one word left out": {
+        "quotes": 436,
+        "left_out": 436,
+        "shown": 0
+      },
+      "one word added": {
+        "quotes": 436,
+        "left_out": 436,
+        "shown": 0
+      },
+      "order turned round": {
+        "quotes": 436,
+        "left_out": 436,
+        "shown": 0
+      },
+      "joined from two places": {
+        "quotes": 424,
+        "left_out": 424,
+        "shown": 0
+      },
+      "from another answer": {
+        "quotes": 436,
+        "left_out": 436,
+        "shown": 0
+      },
+      "one single word": {
+        "quotes": 436,
+        "left_out": 0,
+        "shown": 436
+      },
+      "three words": {
+        "quotes": 436,
+        "left_out": 0,
+        "shown": 436
+      },
+      "four words": {
+        "quotes": 436,
+        "left_out": 0,
+        "shown": 436
+      }
+    },
+    "story": {
+      "situation": {
+        "answers": 12,
+        "found": 3,
+        "perhaps": 0,
+        "found_elsewhere": 0,
+        "not_found": 9,
+        "removed_and_noticed": 12,
+        "removed_and_undecided": 0,
+        "removed_and_missed": 0
+      },
+      "action": {
+        "answers": 12,
+        "found": 6,
+        "perhaps": 0,
+        "found_elsewhere": 0,
+        "not_found": 6,
+        "removed_and_noticed": 12,
+        "removed_and_undecided": 0,
+        "removed_and_missed": 0
+      },
+      "result": {
+        "answers": 12,
+        "found": 3,
+        "perhaps": 0,
+        "found_elsewhere": 0,
+        "not_found": 9,
+        "removed_and_noticed": 12,
+        "removed_and_undecided": 0,
+        "removed_and_missed": 0
+      }
+    },
+    "order": {
+      "answers": 12,
+      "complete": 1,
+      "undecided": 0,
+      "part_missing": 11
+    }
+  },
+  "new_set": {
+    "answers": 16,
+    "quote_words": 6,
+    "quote_check": {
+      "copied exactly": {
+        "quotes": 576,
+        "left_out": 0,
+        "shown": 576
+      },
+      "capitals and punctuation changed": {
+        "quotes": 576,
+        "left_out": 0,
+        "shown": 576
+      },
+      "one word changed": {
+        "quotes": 576,
+        "left_out": 576,
+        "shown": 0
+      },
+      "one word left out": {
+        "quotes": 576,
+        "left_out": 576,
+        "shown": 0
+      },
+      "one word added": {
+        "quotes": 576,
+        "left_out": 576,
+        "shown": 0
+      },
+      "order turned round": {
+        "quotes": 576,
+        "left_out": 576,
+        "shown": 0
+      },
+      "joined from two places": {
+        "quotes": 560,
+        "left_out": 560,
+        "shown": 0
+      },
+      "from another answer": {
+        "quotes": 576,
+        "left_out": 576,
+        "shown": 0
+      },
+      "one single word": {
+        "quotes": 576,
+        "left_out": 0,
+        "shown": 576
+      },
+      "three words": {
+        "quotes": 576,
+        "left_out": 0,
+        "shown": 576
+      },
+      "four words": {
+        "quotes": 576,
+        "left_out": 0,
+        "shown": 576
+      }
+    },
+    "story": {
+      "situation": {
+        "answers": 16,
+        "found": 3,
+        "perhaps": 0,
+        "found_elsewhere": 0,
+        "not_found": 13,
+        "removed_and_noticed": 16,
+        "removed_and_undecided": 0,
+        "removed_and_missed": 0
+      },
+      "action": {
+        "answers": 16,
+        "found": 11,
+        "perhaps": 0,
+        "found_elsewhere": 0,
+        "not_found": 5,
+        "removed_and_noticed": 16,
+        "removed_and_undecided": 0,
+        "removed_and_missed": 0
+      },
+      "result": {
+        "answers": 16,
+        "found": 0,
+        "perhaps": 0,
+        "found_elsewhere": 3,
+        "not_found": 13,
+        "removed_and_noticed": 13,
+        "removed_and_undecided": 0,
+        "removed_and_missed": 3
+      }
+    },
+    "order": {
+      "answers": 16,
+      "complete": 0,
+      "undecided": 0,
+      "part_missing": 16
+    }
+  },
+  "new_incomplete": {
+    "answers": 14,
+    "complete": 0,
+    "undecided": 0,
+    "part_missing": 14,
+    "parts": {
+      "missing": 20,
+      "missing_noticed": 20,
+      "missing_undecided": 0,
+      "there": 22,
+      "there_found": 11,
+      "there_undecided": 0
+    },
+    "not_noticed": []
+  }
+}
