@@ -52,3 +52,17 @@ test('the server hands out the site and nothing outside it', async () => {
   assert.match((await find('/documentation/feedback/')).type, /html/);
   for (const path of ['/../package.json', '/..%2fpackage.json', '/%2e%2e/package.json', '/none.js']) assert.equal(await find(path), null, path);
 });
+test('a figure counts in digits or in words', () => {
+  const numbers = (text) => measure(text).find((c) => c.name === 'Numbers');
+  for (const text of [
+    'I trained forty nurses.',
+    'It took me fifteen days.',
+    'We reached a million readers.',
+    'I cut it by half.',
+    'Costs fell by 3.5% to 1,200 pounds.',
+  ])
+    assert.ok(numbers(text).good, text);
+  assert.equal(numbers('Costs fell by 3.5% to 1,200 pounds in 2024.').value, '3 found');
+  for (const text of ['I trained many nurses.', 'Someone told me to wait.', 'It was often late.'])
+    assert.deepEqual([numbers(text).good, numbers(text).value], [false, 'none found'], text);
+});

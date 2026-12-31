@@ -62,7 +62,7 @@ export function measure(text, kind = 'Behaviour') {
     ours = count(text, /\b(we|our|us)\b/gi),
     figures = count(
       text,
-      /\b\d[\d,.]*%?|\b(two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|fifty|hundred|thousand|half|twice|double)\b/gi,
+      /\b\d[\d,.]*%?|\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|half|twice|double)\b/gi,
     ),
     soft = [
       ...new Set(
