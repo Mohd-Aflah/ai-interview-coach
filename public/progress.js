@@ -2,7 +2,11 @@
 const KEY = 'interview-coach-progress',
   LIMIT = 50;
 const valid = (p) =>
-  typeof p?.date === 'string' && typeof p.role === 'string' && Array.isArray(p.marks) && p.marks.length > 0;
+  typeof p?.date === 'string' &&
+  typeof p.role === 'string' &&
+  Array.isArray(p.marks) &&
+  p.marks.length > 0 &&
+  p.marks.every(Array.isArray);
 
 export function load(store) {
   try {

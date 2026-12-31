@@ -35,6 +35,11 @@ test('damaged or blocked storage never stops practice', () => {
   };
   assert.equal(add(blocked, 'x', marks(3)), false);
 });
+test('marks that are not pairs of a name and a number are not loaded', () => {
+  const store = memory(JSON.stringify(Array(6).fill({ date: 'd', role: 'r', marks: [3, 'x', null] })));
+  assert.deepEqual(load(store), []);
+  assert.deepEqual(trend(load(store)), []);
+});
 test('a trend needs six interviews and compares the last three with the three before', () => {
   const past = [1, 2, 3, 4, 4, 5].map((n) => ({ date: '', role: '', marks: marks(n) }));
   assert.deepEqual(trend(past.slice(1)), []);
