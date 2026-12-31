@@ -66,3 +66,36 @@ test('a figure counts in digits or in words', () => {
   for (const text of ['I trained many nurses.', 'Someone told me to wait.', 'It was often late.'])
     assert.deepEqual([numbers(text).good, numbers(text).value], [false, 'none found'], text);
 });
+const check = (text, name, kind) => measure(text, kind).find((c) => c.name === name);
+test('an answer of 60 to 320 words has a comfortable length', () => {
+  const length = (n) => check('word '.repeat(n), 'Length');
+  assert.deepEqual(
+    [59, 60, 320, 321].map((n) => length(n).good),
+    [false, true, true, false],
+  );
+  assert.equal(length(140).value, '140 words, about 60 seconds aloud');
+  assert.match(length(59).advice, /^Too short/);
+  assert.match(length(321).advice, /^Over two minutes/);
+});
+test('three different soft words are too many, and one said three times is not', () => {
+  const once = check('I think it was fine. I think so. Yes, I think.', 'Soft words'),
+    many = check('Maybe it was basically fine, I guess.', 'Soft words');
+  assert.deepEqual([once.good, once.value], [true, 'I think']);
+  assert.deepEqual([many.good, many.value], [false, 'maybe, basically, I guess']);
+});
+test('a sentence of more than 35 words is too long to follow by ear', () => {
+  const longest = (n) => check(`A short one. ${'word '.repeat(n).trim()}. Another short one.`, 'Longest sentence');
+  assert.deepEqual([longest(35).good, longest(35).value], [true, '35 words']);
+  assert.deepEqual([longest(36).good, longest(36).value], [false, '36 words']);
+});
+test('your own part needs "I" or "my" at least as often as "we" or "our"', () => {
+  const own = (text) => check(text, 'Your own part').good;
+  assert.deepEqual(
+    ['We met and I wrote my plan.', 'We met and I wrote our plan.', 'The plan was written.'].map(own),
+    [true, false, false],
+  );
+  const names = (kind) => measure('I studied there.', kind).map((c) => c.name);
+  assert.deepEqual(names('Background'), ['Length', 'Your own part', 'Numbers', 'Soft words', 'Longest sentence']);
+  assert.deepEqual(names('Technical'), ['Length', 'Numbers', 'Soft words', 'Longest sentence']);
+  assert.ok(names('Situation').includes('Order of the story'));
+});
