@@ -35,7 +35,9 @@ test('speaking pace, length and fillers', () => {
   assert.equal(clock(65), '1:05');
 });
 test('averages', () => assert.deepEqual(averages([{ a: 3 }, { a: 4 }]), [['a', 3.5]]));
-let reply, sent;
+let reply,
+  sent,
+  ends = 'end_turn';
 const fake = http.createServer(async (q, r) => {
   let b = '';
   for await (const c of q) b += c;
@@ -57,7 +59,7 @@ const fake = http.createServer(async (q, r) => {
     { type: 'content_block_start', index: 0, content_block: { type: 'text', text: '' } },
     { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: JSON.stringify(reply) } },
     { type: 'content_block_stop', index: 0 },
-    { type: 'message_delta', delta: { stop_reason: 'end_turn' }, usage: { output_tokens: 1 } },
+    { type: 'message_delta', delta: { stop_reason: ends }, usage: { output_tokens: 1 } },
     { type: 'message_stop' },
   ])
     r.write(`event: ${o.type}\ndata: ${JSON.stringify(o)}\n\n`);
@@ -100,4 +102,55 @@ test('short, missing and broken input is explained', async () => {
   );
   assert.equal((await post('/api/questions', {})).status, 422);
   assert.equal((await post('/api/questions', '{')).status, 422);
+});
+test('a refusal, a cut-off reply and an empty list of questions are said plainly', async () => {
+  const said = async () => {
+    const r = await post('/api/questions', { job: 'Web developer' });
+    return [r.status, (await r.json()).error];
+  };
+  reply = { role: 'Dev', questions: [{ question: 'Q', kind: 'Technical', looks_for: 'x' }] };
+  ends = 'refusal';
+  assert.deepEqual(await said(), [422, 'The model declined this request.']);
+  ends = 'max_tokens';
+  assert.deepEqual(await said(), [422, 'The reply came back incomplete. Try again.']);
+  ends = 'end_turn';
+  reply = { role: 'Dev', questions: [] };
+  assert.deepEqual(await said(), [422, 'No questions came back. Try again.']);
+});
+test('input over the limits is refused before the model is asked', async () => {
+  sent = null;
+  const said = async (path, body) => (await (await post(path, body)).json()).error;
+  assert.equal(
+    await said('/api/questions', { job: 'x'.repeat(20001) }),
+    'The job is too long. The limit is 20,000 characters.',
+  );
+  assert.match(
+    await said('/api/feedback', { role: 'Dev', question: 'Q', answer: 'x'.repeat(12001) }),
+    /^Your answer is too long/,
+  );
+  assert.equal(
+    await said('/api/feedback', { role: 'Dev', answer: 'I built a shop website.' }),
+    'The question is missing.',
+  );
+  assert.equal(await said('/api/questions', { job: 'x'.repeat(300000) }), 'That is too long to send.');
+  assert.equal(sent, null);
+});
+test('the server answers only to this computer and to its own page', async () => {
+  const ask = (headers) =>
+    new Promise((done) =>
+      http
+        .request(base + '/api/questions', { method: 'POST', headers }, async (r) => {
+          let text = '';
+          for await (const c of r) text += c;
+          done([r.statusCode, JSON.parse(text).error]);
+        })
+        .end('{"job":"Web developer"}'),
+    );
+  sent = null;
+  assert.deepEqual(await ask({ host: 'coach.example' }), [403, 'Open this app through localhost.']);
+  assert.deepEqual(await ask({ origin: 'https://coach.example' }), [
+    403,
+    'Request blocked: it came from another site.',
+  ]);
+  assert.equal(sent, null);
 });
