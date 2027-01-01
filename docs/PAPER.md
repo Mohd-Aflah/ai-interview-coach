@@ -82,7 +82,7 @@ The default is Ministral 3 with 3 billion parameters [9], run on the user's comp
 
 **Story parts.** For each complete answer, the program notes whether each part is found in its own sentence. Then the part is removed, and the program notes what the check says about it. The 14 incomplete answers were written as they are, with a note of the parts that a careful listener would not hear.
 
-Both were run with the present program and with the first version, which is commit 147bb15 of the repository. The first version is the baseline. In addition, 41 automatic tests run the program against stand-ins for both models.
+Both were run with the present program and with the first version, which is commit 147bb15 of the repository. The first version is the baseline. In addition, 50 automatic tests run the program against stand-ins for both models.
 
 ## Results
 
